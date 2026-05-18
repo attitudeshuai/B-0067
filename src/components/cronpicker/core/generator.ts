@@ -135,8 +135,8 @@ export class CronGenerator implements ICronGenerator {
     }
 
     // 提取所有唯一的分钟和小时值
-    const uniqueMinutes = [...new Set(times.map(t => t.hour))].sort((a, b) => a - b);
-    const uniqueHours = [...new Set(times.map(t => t.minute))].sort((a, b) => a - b);
+    const uniqueMinutes = [...new Set(times.map(t => t.minute))].sort((a, b) => a - b);
+    const uniqueHours = [...new Set(times.map(t => t.hour))].sort((a, b) => a - b);
 
     // 如果所有时间点的分钟值相同，只需列出分钟一次
     if (uniqueMinutes.length === 1) {
