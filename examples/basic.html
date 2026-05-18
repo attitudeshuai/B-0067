@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cron选择器 - 基础示例</title>
+
+    <!-- Webix CSS -->
+    <link rel="stylesheet" href="https://cdn.webix.com/edge/webix.css" type="text/css">
+
+    <!-- Cron选择器样式 -->
+    <link rel="stylesheet" href="../src/components/cronpicker/styles/main.css">
+
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            padding: 20px;
+            background-color: #f0f2f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #4a90e2;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        .demo-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 4px;
+        }
+
+        .demo-section h2 {
+            color: #4a90e2;
+            margin-top: 0;
+        }
+
+        .result-display {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-left: 4px solid #4a90e2;
+            border-radius: 4px;
+        }
+
+        .result-label {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .result-value {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📅 Webix Cron选择器组件 - 基础示例</h1>
+
+        <div class="demo-section">
+            <h2>示例1：简单表单集成</h2>
+            <p>点击输入框配置定时任务执行时间</p>
+            <div id="form1"></div>
+            <div class="result-display">
+                <div class="result-label">当前Cron表达式：</div>
+                <div class="result-value" id="cronValue1">未设置</div>
+                <div class="result-label">中文描述：</div>
+                <div class="result-value" id="descValue1">未设置</div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>示例2：预设配置</h2>
+            <p>初始值为"每个工作日上午9点"</p>
+            <div id="form2"></div>
+            <div class="result-display">
+                <div class="result-label">当前Cron表达式：</div>
+                <div class="result-value" id="cronValue2">未设置</div>
+                <div class="result-label">中文描述：</div>
+                <div class="result-value" id="descValue2">未设置</div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>示例3：大字体模式（适合中老年用户）</h2>
+            <p>字体大小增加到16px，更易阅读</p>
+            <div id="form3"></div>
+            <div class="result-display">
+                <div class="result-label">当前Cron表达式：</div>
+                <div class="result-value" id="cronValue3">未设置</div>
+                <div class="result-label">中文描述：</div>
+                <div class="result-value" id="descValue3">未设置</div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>示例4：直接使用工具函数</h2>
+            <p>演示Cron解析、生成和描述功能</p>
+            <div>
+                <label>输入Cron表达式：</label>
+                <input type="text" id="cronInput" value="0 9,14,18 * * 1-5" style="width: 300px; padding: 8px; font-size: 14px;">
+                <button onclick="parseCronExample()" style="padding: 8px 16px; font-size: 14px; margin-left: 10px;">解析</button>
+            </div>
+            <div class="result-display" id="parseResult">
+                解析结果将显示在这里
+            </div>
+        </div>
+    </div>
+
+    <!-- Webix JS -->
+    <script src="https://cdn.webix.com/edge/webix.js" type="text/javascript"></script>
+
+    <!-- Cron选择器组件（编译后） -->
+    <script src="../dist/index.js"></script>
+
+    <script>
+        // 示例1：基础使用
+        let picker1;
+        webix.ui({
+            container: "form1",
+            view: "form",
+            elements: [
+                { view: "text", name: "taskName", label: "任务名称", value: "数据备份任务" },
+                {
+                    view: "template",
+                    height: 60,
+                    borderless: true,
+                    template: function() {
+                        const desc = picker1 ? picker1.getDescription() : { detailed: '点击配置执行时间' };
+                        return `
+                            <div style="padding: 10px; border: 1px solid #ddd; border-radius: 4px; cursor: pointer; background: white;"
+                                 onclick="picker1.openConfig()">
+                                <div style="font-size: 12px; color: #999; margin-bottom: 5px;">执行时间</div>
+                                <div style="font-size: 14px; color: #333;">
+                                    📅 ${desc.detailed}
+                                    <span style="float: right; color: #4a90e2;">点击配置 ▼</span>
+                                </div>
+                            </div>
+                        `;
+                    }
+                },
+                { view: "button", value: "保存任务", type: "form" }
+            ]
+        });
+
+        // 创建选择器实例
+        picker1 = new CronPicker({
+            value: "0 0 * * *",
+            onChange: function(cron, desc) {
+                document.getElementById('cronValue1').textContent = cron;
+                document.getElementById('descValue1').textContent = desc;
+                webix.$$("form1").refresh();
+            }
+        });
+
+        // 初始化显示
+        document.getElementById('cronValue1').textContent = picker1.getValue();
+        document.getElementById('descValue1').textContent = picker1.getDescription().detailed;
+
+        // 示例2：预设工作日配置
+        let picker2;
+        webix.ui({
+            container: "form2",
+            view: "form",
+            elements: [
+                { view: "text", name: "taskName", label: "任务名称", value: "每日报表生成" },
+                {
+                    view: "template",
+                    height: 60,
+                    borderless: true,
+                    template: function() {
+                        const desc = picker2 ? picker2.getDescription() : { detailed: '点击配置执行时间' };
+                        return `
+                            <div style="padding: 10px; border: 1px solid #ddd; border-radius: 4px; cursor: pointer; background: white;"
+                                 onclick="picker2.openConfig()">
+                                <div style="font-size: 12px; color: #999; margin-bottom: 5px;">执行时间</div>
+                                <div style="font-size: 14px; color: #333;">
+                                    📅 ${desc.detailed}
+                                    <span style="float: right; color: #4a90e2;">点击配置 ▼</span>
+                                </div>
+                            </div>
+                        `;
+                    }
+                }
+            ]
+        });
+
+        picker2 = new CronPicker({
+            value: "0 9 * * 1-5", // 工作日上午9点
+            onChange: function(cron, desc) {
+                document.getElementById('cronValue2').textContent = cron;
+                document.getElementById('descValue2').textContent = desc;
+                webix.$$("form2").refresh();
+            }
+        });
+
+        document.getElementById('cronValue2').textContent = picker2.getValue();
+        document.getElementById('descValue2').textContent = picker2.getDescription().detailed;
+
+        // 示例3：大字体模式
+        let picker3;
+        webix.ui({
+            container: "form3",
+            view: "form",
+            elements: [
+                { view: "text", name: "taskName", label: "任务名称", value: "系统维护任务", labelWidth: 100 },
+                {
+                    view: "template",
+                    height: 70,
+                    borderless: true,
+                    template: function() {
+                        const desc = picker3 ? picker3.getDescription() : { detailed: '点击配置执行时间' };
+                        return `
+                            <div style="padding: 12px; border: 2px solid #ddd; border-radius: 4px; cursor: pointer; background: white;"
+                                 onclick="picker3.openConfig()">
+                                <div style="font-size: 14px; color: #999; margin-bottom: 8px; font-weight: bold;">执行时间</div>
+                                <div style="font-size: 16px; color: #333; line-height: 1.6;">
+                                    📅 ${desc.detailed}
+                                    <span style="float: right; color: #4a90e2; font-size: 16px;">点击配置 ▼</span>
+                                </div>
+                            </div>
+                        `;
+                    }
+                }
+            ]
+        });
+
+        picker3 = new CronPicker({
+            value: "0 2 1,15 * *", // 每月1号和15号凌晨2点
+            fontSize: 16,
+            onChange: function(cron, desc) {
+                document.getElementById('cronValue3').textContent = cron;
+                document.getElementById('descValue3').textContent = desc;
+                webix.$$("form3").refresh();
+            }
+        });
+
+        document.getElementById('cronValue3').textContent = picker3.getValue();
+        document.getElementById('descValue3').textContent = picker3.getDescription().detailed;
+
+        // 示例4：使用工具函数
+        function parseCronExample() {
+            const input = document.getElementById('cronInput').value;
+            const resultDiv = document.getElementById('parseResult');
+
+            try {
+                // 解析表达式
+                const config = parseCron(input);
+
+                // 生成描述
+                const desc = describeCron(input);
+
+                // 验证
+                const validation = validateCron(input);
+
+                let html = `
+                    <div style="margin-bottom: 10px;">
+                        <strong>类型：</strong> ${config.type}
+                    </div>
+                    <div style="margin-bottom: 10px;">
+                        <strong>简要描述：</strong> ${desc.summary}
+                    </div>
+                    <div style="margin-bottom: 10px;">
+                        <strong>详细描述：</strong> ${desc.detailed}
+                    </div>
+                    <div style="margin-bottom: 10px;">
+                        <strong>验证结果：</strong> ${validation.isValid ? '✅ 有效' : '❌ 无效'}
+                    </div>
+                `;
+
+                if (validation.warnings && validation.warnings.length > 0) {
+                    html += `
+                        <div style="color: #f39c12; margin-top: 10px;">
+                            <strong>⚠️ 警告：</strong><br>
+                            ${validation.warnings.join('<br>')}
+                        </div>
+                    `;
+                }
+
+                if (config.type !== 'custom') {
+                    html += `
+                        <div style="margin-top: 10px;">
+                            <strong>配置详情：</strong><br>
+                            <pre style="background: #f5f5f5; padding: 10px; border-radius: 4px; overflow-x: auto;">${JSON.stringify(config, null, 2)}</pre>
+                        </div>
+                    `;
+                }
+
+                resultDiv.innerHTML = html;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div style="color: #e74c3c;">
+                        <strong>❌ 解析失败：</strong> ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        // 页面加载时执行一次示例
+        parseCronExample();
+
+        // 设置全局实例引用（用于模板事件处理）
+        window.cronPickerInstance = picker1;
+    </script>
+</body>
+</html>

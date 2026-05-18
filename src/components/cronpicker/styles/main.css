@@ -1,0 +1,167 @@
+/**
+ * Cron选择器组件样式
+ */
+
+/* 主容器 */
+.cronpicker-input {
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cronpicker-input:hover {
+  background-color: #f5f5f5;
+}
+
+/* 弹窗样式 */
+.webix_win_head {
+  background: linear-gradient(to bottom, #4a90e2, #357abd);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* 按钮样式 */
+.day-selected {
+  background-color: #4a90e2 !important;
+  color: white !important;
+  font-weight: bold;
+}
+
+.webix_segment_selected {
+  background-color: #4a90e2 !important;
+  color: white !important;
+}
+
+/* 预览面板 */
+.cronpicker-preview {
+  padding: 15px;
+  background-color: #f5f7fa;
+  border-left: 4px solid #4a90e2;
+  border-radius: 4px;
+  margin: 10px;
+}
+
+.cronpicker-preview-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.cronpicker-preview-content {
+  font-size: 16px;
+  color: #4a90e2;
+  line-height: 1.6;
+}
+
+/* 大字体模式 */
+.cronpicker-large-text {
+  font-size: 16px !important;
+  line-height: 1.8;
+}
+
+.cronpicker-large-text .webix_inp_label {
+  font-size: 16px !important;
+}
+
+.cronpicker-large-text .webix_button {
+  font-size: 16px !important;
+  min-height: 40px;
+}
+
+/* 时间列表 */
+.webix_list_item {
+  padding: 10px;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 14px;
+}
+
+.webix_list_item:hover {
+  background-color: #f0f0f0;
+}
+
+/* 类型选择器 */
+.webix_segment_0,
+.webix_segment_1,
+.webix_segment_2,
+.webix_segment_3,
+.webix_segment_4 {
+  font-size: 14px;
+  padding: 8px 16px;
+}
+
+/* 专业模式代码区域 */
+.cronpicker-code {
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 14px;
+  background-color: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 10px;
+}
+
+/* 提示信息 */
+.cronpicker-hint {
+  color: #999;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+/* 错误提示 */
+.cronpicker-error {
+  color: #e74c3c;
+  font-size: 14px;
+  padding: 10px;
+  background-color: #fdeaea;
+  border-left: 4px solid #e74c3c;
+  border-radius: 4px;
+  margin: 10px 0;
+}
+
+/* 警告提示 */
+.cronpicker-warning {
+  color: #f39c12;
+  font-size: 14px;
+  padding: 10px;
+  background-color: #fef5e7;
+  border-left: 4px solid #f39c12;
+  border-radius: 4px;
+  margin: 10px 0;
+}
+
+/* 响应式设计 */
+@media (max-width: 1366px) {
+  .cronpicker-popup {
+    width: 90% !important;
+    max-width: 600px !important;
+  }
+}
+
+/* 可访问性增强 */
+.cronpicker-input:focus {
+  outline: 2px solid #4a90e2;
+  outline-offset: 2px;
+}
+
+button:focus {
+  outline: 2px solid #4a90e2;
+  outline-offset: 2px;
+}
+
+/* 高对比度模式支持 */
+@media (prefers-contrast: high) {
+  .day-selected {
+    border: 2px solid #000;
+  }
+
+  .cronpicker-preview {
+    border-width: 3px;
+  }
+}
+
+/* 打印样式 */
+@media print {
+  .webix_window {
+    display: none !important;
+  }
+}

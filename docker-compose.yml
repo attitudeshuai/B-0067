@@ -1,0 +1,76 @@
+version: '3.8'
+
+services:
+  # 前端服务 - Nginx静态文件服务
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: cron-picker-frontend
+    ports:
+      - "3000:80"  # 前端映射到宿主机3000端口
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./examples:/usr/share/nginx/html/examples:ro
+      - ./dist:/usr/share/nginx/html/dist:ro
+      - ./src/components/cronpicker/styles:/usr/share/nginx/html/styles:ro
+    networks:
+      - cron-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # 后端API服务
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cron-picker-backend
+    ports:
+      - "8000:8000"  # 后端映射到宿主机8000端口
+    environment:
+      - NODE_ENV=production
+      - PORT=8000
+      - CORS_ORIGIN=http://localhost:3000
+    volumes:
+      - ./backend/logs:/app/logs
+    networks:
+      - cron-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    depends_on:
+      - redis
+
+  # Redis缓存 (用于任务队列)
+  redis:
+    image: redis:7-alpine
+    container_name: cron-picker-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - cron-network
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  cron-network:
+    driver: bridge
+
+volumes:
+  redis-data:
+    driver: local

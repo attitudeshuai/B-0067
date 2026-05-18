@@ -1,0 +1,33 @@
+{
+  "name": "webix-cron-picker",
+  "version": "1.0.0",
+  "description": "基于Webix和TypeScript的Cron选择组件，适配国企中老年用户和技术人员",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "jest",
+    "serve": "http-server . -p 8080"
+  },
+  "keywords": [
+    "webix",
+    "cron",
+    "picker",
+    "typescript",
+    "schedule"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/jest": "^29.5.0",
+    "@types/node": "^20.0.0",
+    "jest": "^29.5.0",
+    "ts-jest": "^29.1.0",
+    "typescript": "^5.0.0",
+    "http-server": "^14.1.1"
+  },
+  "dependencies": {
+    "webix": "^9.0.0"
+  }
+}
